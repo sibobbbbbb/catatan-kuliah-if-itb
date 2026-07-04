@@ -1,0 +1,34 @@
+Program Soal_3
+19622278
+
+KAMUS
+    constant NMax : integer = 100
+    type TabChar :
+          < TC : array [0..NMax] of character,
+            Neff : integer { nilai efektif [0..NMax], 0 jika tabel kosong } >
+
+    function search ( T : TabChar, CC : character ) -> integer
+    { menerima masukan sebuah TabChar, misalnya T, dan sebuah character CC, dan menghasilkan 
+    indeks terakhir di mana CC ditemukan di T. fungsi ini menggunakan algoritma searching 
+    dengan sentinel. Sentinel menggunakan indeks ke-0 dari T. Jika CC tidak ditemukan (
+    ditemukan di sentinel), fungsi menghasilkan 0. }
+    
+ALGORITMA FUNGSI UTAMA
+
+    search(T, CC)
+
+{ REALISASI FUNGSI/PROSEDUR }
+
+function search ( T : TabChar, CC : character ) -> integer
+{ menerima masukan sebuah TabChar, misalnya T, dan sebuah character CC, dan menghasilkan 
+indeks terakhir di mana CC ditemukan di T. fungsi ini menggunakan algoritma searching 
+dengan sentinel. Sentinel menggunakan indeks ke-0 dari T. Jika CC tidak ditemukan (
+ditemukan di sentinel), fungsi menghasilkan 0. }
+    
+KAMUS LOKAL
+    i : integer
+ALGORITMA
+    i <- T.Neff
+    while T.TC[i] /= CC and i > 0 do
+        i <- i - 1
+    -> i

@@ -1,0 +1,36 @@
+procedure tambahTeman(G : graph, siA,siB : String)
+
+Orang sekarang <- FIRST(G)
+A = cariOrang(G,siA)
+B = cariOrang(G,siB)
+
+if (A == NULL) then 
+    tambagOrang(G,newOrang(siA),pA)
+if (B == NULL) then 
+    tambagOrang(G,newOrang(siB),pB)
+
+if (A != NULL and B != NULL) then 
+    
+
+
+
+
+
+function apakahBerteman(G,siX)
+
+siGaul = palingGaul(G)
+
+if siGaul = "-" then 
+    -> false
+
+else
+    adrX = cariOrang(G,siX)
+    if adrX != NULL then 
+        adrXTeman = Teman(adrX)
+        boolean teman = false
+        while (adrXTeman != NULL and teman = false) do
+            if Nama(adrXTeman) = siGaul then 
+                teman <- true
+            else
+                adrXTeman = NEXT(adrXTeman)
+    -> teman

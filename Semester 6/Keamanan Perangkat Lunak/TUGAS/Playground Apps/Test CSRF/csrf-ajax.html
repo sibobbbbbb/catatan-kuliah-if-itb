@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF AJAX Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>CSRF AJAX Test</h2>
+        <p>Halaman ini akan mencoba menghapus pekerjaan melalui AJAX</p>
+        
+        <button id="deleteJobBtn">Hapus Pekerjaan ID 100008</button>
+        <button id="updateProfileBtn">Update Profil dengan AJAX</button>
+        
+        <div id="status" class="status" style="display: none;"></div>
+        
+        <script>
+            document.getElementById('deleteJobBtn').addEventListener('click', function() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('DELETE', 'http://localhost:8080/company/jobs/100008', true);
+                
+                // Browser otomatis menyertakan cookie
+                xhr.withCredentials = true;
+                
+                xhr.onreadystatechange = function() {
+                    var statusDiv = document.getElementById('status');
+                    statusDiv.style.display = 'block';
+                    
+                    if (xhr.readyState === 4) {
+                        if (xhr.status === 200) {
+                            statusDiv.innerHTML = 'Berhasil menghapus pekerjaan!';
+                            statusDiv.className = 'status success';
+                        } else {
+                            statusDiv.innerHTML = 'Gagal menghapus pekerjaan. Status: ' + xhr.status + '<br>Response: ' + xhr.responseText;
+                            statusDiv.className = 'status error';
+                        }
+                    }
+                };
+                
+                xhr.send();
+            });
+            
+            document.getElementById('updateProfileBtn').addEventListener('click', function() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', 'http://localhost:8080/company/profile', true);
+                
+                // Browser otomatis menyertakan cookie
+                xhr.withCredentials = true;
+                
+                // Set header untuk form data
+                xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                
+                xhr.onreadystatechange = function() {
+                    var statusDiv = document.getElementById('status');
+                    statusDiv.style.display = 'block';
+                    
+                    if (xhr.readyState === 4) {
+                        if (xhr.status === 200) {
+                            statusDiv.innerHTML = 'Berhasil mengupdate profil!';
+                            statusDiv.className = 'status success';
+                        } else {
+                            statusDiv.innerHTML = 'Gagal mengupdate profil. Status: ' + xhr.status + '<br>Response: ' + xhr.responseText;
+                            statusDiv.className = 'status error';
+                        }
+                    }
+                };
+                
+                var data = 'name=Diubah+oleh+AJAX+CSRF&location=Lokasi+Palsu+AJAX&about=Profil+ini+telah+diubah+melalui+serangan+CSRF+dengan+AJAX!';
+                xhr.send(data);
+            });
+        </script>
+        
+        <hr>
+        
+        <h3>Penjelasan:</h3>
+        <p>Serangan ini mencoba menggunakan AJAX untuk mengirim permintaan DELETE untuk menghapus pekerjaan dan POST untuk mengubah profil.</p>
+        <p>Parameter <code>withCredentials = true</code> membuat browser menyertakan cookie sesi dalam permintaan AJAX lintas domain.</p>
+        <p>Jika perlindungan CSRF berjalan dengan baik, kedua permintaan ini seharusnya gagal karena tidak menyertakan token CSRF yang valid.</p>
+    </div>
+</body>
+</html>

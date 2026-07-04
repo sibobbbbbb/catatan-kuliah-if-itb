@@ -1,0 +1,42 @@
+procedure WriteKuliahKosong ( T : TabMatKul )
+    if T.NELMT = 0 then 
+        output("tidak ada")
+    else 
+        i traversal [0..NMax]
+            if T.TMi.JmlPeserta = 0 then 
+                output(KodeMK, NamaMK, Pengaja)
+
+procedure UpdateMatkul (T : TabMatKul)
+kamus 
+    N : integer
+
+algoritma    
+    if T.NELMT = 0 then 
+        output(blabla)
+    else 
+        input(N)
+        a <-  0 
+        while a /= NELMT do 
+           T.TMa.JmlPeserta <- N  
+           a <- a + 1
+
+procedure SortJmlPeserta (T:TabMatKul)
+input(asc)
+if asc = True then 
+    i traversal [0..T.NELMT] 
+        minimal <- i 
+        j traversal [i+1 .. T.NELMT]
+            if Tj < Tminimal then 
+                minimal <- j 
+        temp <- Ti 
+        Ti <- Tminimal
+        Tmini <- temp
+else
+    i traversal [0..T.NELMT] 
+        minimal <- i 
+        j traversal [i+1 .. T.NELMT]
+            if Tj > Tminimal then 
+                minimal <- j 
+        temp <- Ti 
+        Ti <- Tminimal
+        Tmini <- temp

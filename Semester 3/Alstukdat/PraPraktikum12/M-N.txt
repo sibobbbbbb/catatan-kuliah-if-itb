@@ -1,0 +1,84 @@
+function portofolio (FirstMgr : ListMgr, FirstFC:ListFC,FirstContract : ListContract, Mgr:String) -> Real
+
+{KAMUS}
+totalFC,totalConManager       : Integer
+FC                            : AdrFC
+Contract                      : AdrCt
+
+{Algortima}
+
+totalFC <- 0
+FC <- FirstFC
+
+while FC != NULL do 
+    totalFC <- totalFC + 1
+    FC <- NextFC(FC)
+
+Contract <- FirstContract
+totalConManager <- 0
+
+while Contract != NULL do
+    if Nama(PMgr(Contract)) = Mgr then
+        totalConManager <- totalConManager + 1
+    else
+        {do nothing}
+    Contract <- NextContract(Contract)
+
+-> totalConManager / totalFC
+
+
+
+function isAlumni(FirstMgr : ListMgr, FirstFC:ListFC,FirstContract : ListContract, M1 : String ,M2 : String) -> boolean
+{KAMUS}
+loop, cekClub                 : boolean
+Club                          : String
+Contract,tempAdrCon           : AdrCt
+
+{ALGORITMA}
+Contract <- FirstContract
+loop <- true
+
+while (Contract != NULL and loop) do
+    if (Nama(PMgr(Contract)) = M1) then
+        Club <- NamaFC(PFC(Contract))
+        tempAdrCon <- Contract
+        cekClub <- false
+        while (tempAdrCon != NULL and cekClub = false) do
+            if  (Nama(PMgr(tempAdrCon)) = M2 and NamaFC(PFC(tempAdrCon)) = Club ) then
+                cekClub <- true
+            else 
+                {do nothing}
+            tempAdrCon <- NextContract(tempAdrCon)
+        if (cekClub) then 
+            loop <- false
+        else 
+            {do nothing}
+
+    else if (Nama(PMgr(Contract)) = M2) then
+        Club <- NamaFC(PFC(Contract))
+        tempAdrCon <- Contract
+        cekClub <- false
+        while (tempAdrCon != NULL and cekClub = false) do
+            if  (Nama(PMgr(tempAdrCon)) = M1 and NamaFC(PFC(tempAdrCon)) = Club ) then
+                cekClub <- true
+            else 
+                {do nothing}
+            tempAdrCon <- NextContract(tempAdrCon)
+        if (cekClub) then 
+            loop <- false
+        else 
+            {do nothing}
+    else
+        {do nothing}
+    Contract <- NextContract(Contract)
+
+if (loop)
+    -> false
+else
+    -> true
+
+
+
+
+
+

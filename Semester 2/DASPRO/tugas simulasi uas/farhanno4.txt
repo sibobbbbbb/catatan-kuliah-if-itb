@@ -1,0 +1,27 @@
+KAMUS
+    type Date : <DD : integer 
+                 MM : integer 
+                 YY : integer>
+    type Berkas :   <nama :integer 
+                    ukuran :integer 
+                    tanggal : Date >
+    constant mark : <"",0,<31,12,1900>>
+    ArsipBerkas : SEQFILE of 
+                    (*) berkas 
+                    (1) mark
+    ArsipHasil : SEQFILE of 
+                    (*) berkas 
+                    (1) mark
+    D1 : date
+    tabel hasil 
+    function IsLater
+
+
+ALGORITMA
+    input (D1.DD,D1.MM,D1.YY)
+    assign(ArsipBerkas,"BERKAS.DAT")
+    open(ArsipBerkas,berkas)
+    assign(ArsipHasil,"HASIL.DAT")
+    rewrite(ArsipHasil)
+    
+    if (EOP(berkas)) and 

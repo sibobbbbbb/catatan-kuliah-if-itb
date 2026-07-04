@@ -1,0 +1,125 @@
+Program Soal_1
+19622278
+
+KAMUS
+    constant NMax : integer = 100
+    type Titik    : < x, y : integer; warna : integer[1..5] >
+    type ArrTitik : array [1..NMax] of Titik
+    
+    function Kuadran ( T : Titik ) -> integer[0..4]
+    { Menghasilkan kuadran Titik T di atas koordinat cartesius. Jika T berada di sumbu x atau y atau di titik origin, fungsi menghasilkan 0. }
+
+    function hitungWarna ( A : Titik, kuadran : integer, color : integer )
+    { Menghitung ada berapa titik yang memiliki kode warna dan kuadran yang sesuai berdasarkan input dari user }   
+
+    function hitungKuadran ( A : Titik, kuadran : integer )
+    { Menghitung ada berapa titik yang memiliki kuadran yang sesuai berdasarkan input dari user }
+
+    procedure KalkulasiDanCetakKuadran ( input A : ArrTitik )
+    { I.S.: A terdefinisi dan berisi 100 data Titik
+      F.S.: Menampilkan daftar kuadran dan jumlah titik pada setiap kode warna
+            berdasarkan isi A sesuai spesifikasi soal }
+            
+ALGORITMA PROGRAM UTAMA
+
+    KalkulasiDanCetakKuadran(A)            
+
+
+{ REALISASI FUNGSI/PROSEDUR }
+
+function hitungWarna ( A : Titik, kuadran : integer, color : integer )
+{ Menghitung ada berapa titik yang memiliki kode warna dan kuadran yang sesuai berdasarkan input dari user }
+
+KAMUS LOKAL
+
+    i : integer
+    count : integer
+
+ALGORITMA
+
+    i <- 0
+    count <- 0
+    while i/= 100 do
+    if Kuadran(A[i]) == kuadran && A[i].warna == color then
+        count <- count + 1
+    -> count
+    
+function Kuadran ( T : Titik ) -> integer[0..4]
+{ Menghasilkan kuadran Titik T di atas koordinat cartesius. Jika T berada di sumbu x atau y atau di titik origin, fungsi menghasilkan 0. }    
+
+{ realisasi tidak perlu dibuat }
+
+function hitungKuadran ( A : Titik, kuadran : integer )
+{ Menghitung ada berapa titik yang memiliki kuadran yang sesuai berdasarkan input dari user }
+
+KAMUS LOKAL
+
+    i : integer
+    count : integer
+
+ALGORITMA
+
+    i <- 0
+    count <- 0
+    while i/= 100 do
+    if Kuadran(A[i]) == kuadran then
+        count <- count + 1
+    -> count
+    
+procedure KalkulasiDanCetakKuadran ( input A : ArrTitik )
+{ I.S.: A terdefinisi dan berisi 100 data Titik
+  F.S.: Menampilkan daftar kuadran dan jumlah titik pada setiap kode warna
+        berdasarkan isi A sesuai spesifikasi soal }
+
+KAMUS LOKAL
+
+    i : integer
+    count0 : integer
+    count1 : integer
+    count2 : integer
+    count3 : integer
+    count4 : integer
+
+ALGORITMA
+
+    count0 <- hitungKuadran(A, 0)
+    count1 <- hitungKuadran(A, 1)
+    count2 <- hitungKuadran(A, 2)
+    count3 <- hitungKuadran(A, 3)
+    count4 <- hitungKuadran(A, 4)
+
+    output("Kuadran 0:")
+    output("Ada " + count0 + " titik dengan:")
+    output("Kode warna 1 sejumlah " + hitungWarna(A, 0, 1))
+    output("Kode warna 2 sejumlah " + hitungWarna(A, 0, 2))
+    output("Kode warna 3 sejumlah " + hitungWarna(A, 0, 3))
+    output("Kode warna 4 sejumlah " + hitungWarna(A, 0, 4))
+    output("Kode warna 5 sejumlah " + hitungWarna(A, 0, 5))
+    output("Kuadran 1:")
+    output("Ada " + count1 + " titik dengan:")
+    output("Kode warna 1 sejumlah " + hitungWarna(A, 1, 1))
+    output("Kode warna 2 sejumlah " + hitungWarna(A, 1, 2))
+    output("Kode warna 3 sejumlah " + hitungWarna(A, 1, 3))
+    output("Kode warna 4 sejumlah " + hitungWarna(A, 1, 4))
+    output("Kode warna 5 sejumlah " + hitungWarna(A, 1, 5))
+    output("Kuadran 2:")
+    output("Ada " + count1 + " titik dengan:")
+    output("Kode warna 1 sejumlah " + hitungWarna(A, 2, 1))
+    output("Kode warna 2 sejumlah " + hitungWarna(A, 2, 2))
+    output("Kode warna 3 sejumlah " + hitungWarna(A, 2, 3))
+    output("Kode warna 4 sejumlah " + hitungWarna(A, 2, 4))
+    output("Kode warna 5 sejumlah " + hitungWarna(A, 2, 5))
+    output("Kuadran 3:")
+    output("Ada " + count1 + " titik dengan:")
+    output("Kode warna 1 sejumlah " + hitungWarna(A, 3, 1))
+    output("Kode warna 2 sejumlah " + hitungWarna(A, 3, 2))
+    output("Kode warna 3 sejumlah " + hitungWarna(A, 3, 3))
+    output("Kode warna 4 sejumlah " + hitungWarna(A, 3, 4))
+    output("Kode warna 5 sejumlah " + hitungWarna(A, 3, 5))
+    output("Kuadran 4:")
+    output("Ada " + count1 + " titik dengan:")
+    output("Kode warna 1 sejumlah " + hitungWarna(A, 4, 1))
+    output("Kode warna 2 sejumlah " + hitungWarna(A, 4, 2))
+    output("Kode warna 3 sejumlah " + hitungWarna(A, 4, 3))
+    output("Kode warna 4 sejumlah " + hitungWarna(A, 4, 4))
+    output("Kode warna 5 sejumlah " + hitungWarna(A, 4, 5))

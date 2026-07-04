@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    <h1 class="title">Selamat Datang</h1>
+    <button onclick="changeText()">Ubah Teks</button>
+
+    <script>
+        function changeText() {
+            document.getElementsByClassName("title")[0].textContent = "Hello, World!";
+        }
+    </script>
+</body>
+</html>

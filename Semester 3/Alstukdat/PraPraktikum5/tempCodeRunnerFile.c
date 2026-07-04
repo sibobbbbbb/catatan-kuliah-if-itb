@@ -1,0 +1,2 @@
+
+        hitung += currentWord.Length;

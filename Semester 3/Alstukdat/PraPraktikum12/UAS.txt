@@ -1,0 +1,7 @@
+function maxOccurence(P : BinTree) -> BinTree
+
+if (isOneElmt(P)) then
+    -> p
+else
+    max <- maxOccurence(    ) 
+    if(Count(p))

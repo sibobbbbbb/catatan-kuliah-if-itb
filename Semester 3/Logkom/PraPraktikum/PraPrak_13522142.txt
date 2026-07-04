@@ -1,0 +1,83 @@
+Bagian 1
+
+Suami dari Margot
+Query: 
+| ?- menikah(margot,X).
+
+X = henri
+
+yes
+
+Kakek buyut dan nenek buyut dari Daniel
+Query: 
+| ?- nenek(_Nenek,daniel), anak(_nenek,X).
+
+X = athif ? ;
+
+X = joli ? 
+
+yes
+
+Paman dari orang tua Rupert
+Query: 
+| ?- pria(X), anak(rupert,_ortu),anak(_ortu,_kakeknenek),saudara(X,_kakeknenek).
+
+X = michael ? 
+
+yes
+
+Orang yang memiliki lebih dari satu istri
+Query: 
+| ?- menikah(X,_pertama),menikah(X,_kedua), _pertama \= _kedua.
+
+X = fio ? 
+
+yes
+
+Saudara tiri tertua dari Emma
+Query:
+| ?- saudaratiri(emma,X),saudaratiri(emma,_sodara2) , X \= _sodara2, usia(X, _X), usia(_sodara2,_usia2), _X > _usia2. 
+
+X = daniel ? 
+
+yes
+
+Orang tua yang memiliki tepat satu anak
+Query:
+| ?- anak(_anakX,X), \+kakak(_anakX,_anaklain) , \+kakak(_anaklain,_anakX).
+
+X = dillon ? ;
+
+X = elysia
+
+yes
+
+Pria yang memiliki mertua berusia lebih dari 50 tahun
+Query:
+| ?- pria(X),menikah(X,_istri),anak(_istri,_ortu),usia(_ortu,_usia), _usia > 50.
+
+X = henri ? 
+
+yes
+
+Orang yatim piatu dengan usia termuda
+Query:
+| ?- yatimpiatu(X), yatimpiatu(_Y), usia(X, _UsiaX), usia(_Y, _UsiaY), _UsiaX < _UsiaY.
+
+X = athif ? 
+
+yes
+
+Orang diatas 25 tahun yang statusnya menikah dengan orang yang memiliki saudara lebih dari 1 orang
+Query:
+usia(X,_usia),_usia > 25, menikah(X,_Y),saudara(_Y,_sdr1),saudara(_Y,_sdr2),_sdr1\=_sdr2.
+
+X = fio ? 
+
+yes
+
+Seluruh keturunan Athif yang memiliki tepat 2 keponakan
+Query:
+| ?- keturunan(X,athif),keponakan(_kepo1,X),keponakan(_kepo2,X),_kepo1 \= _kepo2, \+keponakan(_kepo3,X),_kepo1 \= _kepo3 , _kepo2 \= _kepo3.
+
+no

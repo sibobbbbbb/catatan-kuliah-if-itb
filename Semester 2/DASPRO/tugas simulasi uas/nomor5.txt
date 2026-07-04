@@ -1,0 +1,40 @@
+Program Soal_5
+19622278
+
+KAMUS
+    type buku : < genre : string, judul : string, rating : integer[0..5] >
+    const mark : buku = <"XXX", "XXX", 0> 
+    i, current : integer
+    total, jumlah : float
+
+    function EOP ( r :  buku ) -> boolean
+    { mengecek apakah 'r' yang diterima adalah mark atau tidak. mengembalikan nilai true jika mark dan mengembalikan nilai false jika tidak }
+
+ALGORITMA FUNGSI UTAMA
+
+    assign(arsip_full, "arsipbuku.dat")
+    open(arsip_full, arsip)
+    while not(EOP(arsip)) do
+        current <- arsip.genre
+        total <- 0
+        jumlah <- 0
+        while current == arsip.genre do
+            total <- total + arsip.rating
+            jumlah <- jumlah + 1
+            read(arsip_full, arsip)            
+        output("Genre: ", current)
+        output("Rata-rata rating: ", total/jumlah)        
+    close(arsip_full)
+    
+{ REALISASI FUNGSI/PROSEDUR }    
+    
+function EOP ( r :  buku ) -> boolean
+{ mengecek apakah 'r' yang diterima adalah mark atau tidak. mengembalikan nilai true jika mark dan mengembalikan nilai false jika tidak }
+
+    KAMUS LOKAL
+
+    ALGORITMA
+        if r == mark then
+            return true
+        else then
+            return false         

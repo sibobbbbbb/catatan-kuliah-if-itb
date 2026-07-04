@@ -1,0 +1,141 @@
+Program Soal_2
+19622278
+
+KAMUS
+
+    constant NMax : integer = 100
+    type MatKul : < KodeMK     : integer,
+                    NamaMK     : string,
+                    Pengajar   : string,
+                    JmlPeserta : integer[0..100] >
+    type TabMatKul :
+          < TM : array [1..NMax] of MatKul,
+            NELMT : integer { nilai efektif [0..NMax], 0 jika tabel kosong } >
+
+    procedure sort ( T : Tabmatkul, s : integer )
+    { melakukan sorting pada list yang diberikan user berdasarkan nilai s (s hanya memiliki nilai nol dan satu).
+    akan terurut membesar ketika s bernilai nol dan akan terurut mengecil ketika s bernilai satu. }
+
+    procedure IsiTabMatKul ( T : TabMatKul )
+    { menerima masukan sebuah TabMatKul, misalnya T, (mungkin kosong, mungkin isi, mungkin penuh)
+    lalu menambahkan elemen T dengan masukan dari pengguna sampai pengguna menuliskan nilai 9999
+    untuk komponen KodeMK atau sampai tabel penuh. Jika dari awal T penuh, tuliskan pesan “Tabel penuh”. }
+
+    procedure WriteKuliahKosong ( T : TabMatKul )
+    { menerima masukan sebuah TabMatKul, misalnya T, dan menuliskan ke layar KodeMK, NamaMK, dan Pengajar
+    untuk MatKul dengan JmlPeserta = 0. Jika T kosong, tuliskan "Tidak ada data". }
+
+    procedure UpdateMatkul ( T : TabMatKul , N : integer)
+    { menerima masukan sebuah TabMatKul, misalnya T, yang mungkin kosong, sebuah integer N (asumsikan N >= 0 dan N <= 100),
+    dan meng-update semua komponen JmlPeserta dari tiap MatKul, menjadi N. }
+
+    procedure SortJmlPeserta ( T : TabMatKul, asc : boolean )
+    { menerima masukan sebuah TabMatKul, misalnya T, yang mungkin kosong, sebuah boolean, misalnya asc, dan mengurutkan MatKul dalam T berdasarkan komponen JmlPeserta, terurut membesar jika asc = true, dan terurut mengecil jika asc = false. Jika ada lebih dari 1 MatKul dengan JmlPeserta sama, maka urutan MatKul untuk komponen lain sesuai dengan urutan kemunculan pada T asal. Tuliskan dalam bentuk komentar algortima sorting apa yang digunakan. }
+
+ALGORITMA FUNGSI UTAMA
+
+    { tidak disebutkan pada soal }
+
+{ REALISASI FUNGSI/PROSEDUR }
+
+procedure sort ( T : TabMatKul, s : integer )
+{ melakukan sorting pada list yang diberikan user berdasarkan nilai s (s hanya memiliki nilai nol dan satu). akan terurut membesar ketika s bernilai nol dan akan terurut mengecil ketika s bernilai satu. }
+{ sorting yang digunakan menggunakan algoritma bubble sort }
+
+KAMUS LOKAL
+    i, j, temp : integer
+
+ALGORITMA
+    i <- T.NELMT
+    if s == 0 then
+        while i >= 0 do
+            j <- 0
+            while j < i do
+                if T.TM[j].JmlPeserta < T.TM[j+1].JmlPeserta then
+                    temp <- T.TM[j+1]
+                    T.TM[j] <- T.TM[j+1]
+                    T.TM[j+1] <- temp
+                j <- j + 1
+            i <- i - 1
+    else if s == 1 then
+        while i >= 0 do
+            j <- 0
+            while j < i do
+                if T.TM[j].JmlPeserta > T.TM[j+1].JmlPeserta then
+                    temp <- T.TM[j+1]
+                    T.TM[j] <- T.TM[j+1]
+                    T.TM[j+1] <- temp
+                j <- j + 1
+            i <- i - 1
+
+procedure IsiTabMatKul ( T : TabMatKul )
+{ menerima masukan sebuah TabMatKul, misalnya T, (mungkin kosong, mungkin isi, mungkin penuh) lalu menambahkan elemen T dengan masukan dari pengguna sampai pengguna menuliskan nilai 9999 untuk komponen KodeMK atau sampai tabel penuh. Jika dari awal T penuh, tuliskan pesan “Tabel penuh”. }
+
+KAMUS LOKAL
+    i, inputpeserta : integer
+    inputnama, inputpengajar : string
+
+ALGORITMA
+    if T.NELMT == 100 then
+        output("Tabel penuh")
+    else then
+        i <- 0
+        input(inputkode)
+        while inputkode /= 9999 and T.NELMT /= NMax do
+            input(inputnama)
+            input(inputpengajar)
+            input(inputpeserta)
+            T.TM[i].KodeMK <- inputkode
+            T.TM[i].NamaMK <- inputnama
+            T.TM[i].Pengajar <- inputpengajar
+            T.TM[i].JmlPeserta <- inputpeserta
+            T.NELMT <- T.NELMT + 1
+            i <- i + 1
+            input(inputkode)
+
+procedure WriteKuliahKosong ( T : TabMatKul )
+    { menerima masukan sebuah TabMatKul, misalnya T, dan menuliskan ke layar KodeMK, NamaMK, dan Pengajar
+    untuk MatKul dengan JmlPeserta = 0. Jika T kosong, tuliskan "Tidak ada data". }
+
+KAMUS LOKAL
+    count, i : integer
+
+ALGORITMA
+    count <- 0
+    i <- 0
+    if T.NELMT == 0 then
+        output("Tidak ada data")
+    else then
+        i <- 0
+        while i /= T.NELMT do
+            if T.TM[i].JmlPeserta == 0 then
+                output("KodeMK:" + T.TM[i].KodeMK)
+                output("NamaMK:" + T.TM[i].NamaMK)
+                output("Pengajar:" + T.TM[i].Pengajar)
+            i <- i + 1
+
+procedure UpdateMatkul ( T : TabMatKul , N : integer)
+{ menerima masukan sebuah TabMatKul, misalnya T, yang mungkin kosong, sebuah integer N (asumsikan N >= 0 dan N <= 100), dan meng-update semua komponen JmlPeserta dari tiap MatKul, menjadi N. }
+
+KAMUS LOKAL
+    i : integer
+
+ALGORITMA
+    if T.NELMT == 0 then
+        output("Tabel kosong")
+    else then
+        i <- 0
+        while i /= T.NELMT do
+            T.TM[i].JmlPeserta = N
+            i <- i + 1
+
+procedure SortJmlPeserta ( T : TabMatKul, asc : boolean )
+{ menerima masukan sebuah TabMatKul, misalnya T, yang mungkin kosong, sebuah boolean, misalnya asc, dan mengurutkan MatKul dalam T berdasarkan komponen JmlPeserta, terurut membesar jika asc = true, dan terurut mengecil jika asc = false. Jika ada lebih dari 1 MatKul dengan JmlPeserta sama, maka urutan MatKul untuk komponen lain sesuai dengan urutan kemunculan pada T asal. Tuliskan dalam bentuk komentar algortima sorting apa yang digunakan. }
+
+KAMUS LOKAL
+
+ALGORITMA
+    if asc == true then
+        T <- sort(T, 0)
+    else then
+        T <- sort(T, 1)

