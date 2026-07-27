@@ -125,13 +125,13 @@ catatan-kuliah-if-itb/
 | IF4033 | Keamanan Siber | 3 | Security |
 | IF4035 | Blockchain | 3 | Distributed Systems |
 | IF4054 | Pengoperasian Sistem Perangkat Lunak | 3 | Software Engineering |
-| IF4090 | Kerja Praktik MBKM | 2 | Magang |
-| IF4091 | Penyusunan Proposal | 2 | Riset |
+| IF4090 | Kerja Praktik | 2 | Magang |
+| IF4091 | Penyusunan Proposal | 2 | Skripsi |
 
 ### 🎓 Semester 8 — 2025/2026 *(Sedang Berjalan)*
 | Kode | Mata Kuliah | SKS | Kategori |
 |---|---|:---:|---|
-| IF4092 | Tugas Akhir | 4 | Riset |
+| IF4092 | Tugas Akhir | 4 | Skripsi |
 
 ---
 
